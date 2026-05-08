@@ -1,0 +1,192 @@
+/* Dark Theme for SASS Study Guide */
+:root {
+    --bg-dark: #0f172a;
+    --surface-dark: #1e293b;
+    --text-white: #ffffff;
+    --text-muted: #cbd5e1;
+    /* Lighter gray for better contrast */
+    --accent-blue: #38bdf8;
+    --accent-green: #4ade80;
+    --border-color: #334155;
+    --code-bg: #000000;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    padding-bottom: 3rem;
+}
+
+header.main-header {
+    padding: 5rem 0 3rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 4rem;
+}
+
+header.main-header h1 {
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+
+    -webkit-text-fill-color: transparent;
+}
+
+header.main-header p {
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    max-width: 600px;
+}
+
+nav.table-of-contents {
+    background: var(--surface-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    position: sticky;
+    top: 2rem;
+}
+
+nav.table-of-contents h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-blue);
+}
+
+nav.table-of-contents ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav.table-of-contents li {
+    margin-bottom: 0.75rem;
+}
+
+nav.table-of-contents a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+nav.table-of-contents a:hover {
+    color: var(--accent-green);
+    padding-left: 5px;
+}
+
+section {
+    margin-bottom: 6rem;
+    scroll-margin-top: 2rem;
+}
+
+section header h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+}
+
+section header h2::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+article h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--accent-blue);
+}
+
+p {
+    color: #e2e8f0;
+    /* Brighter gray for main text */
+}
+
+code {
+    background-color: var(--code-bg);
+    color: var(--accent-green);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-family: 'Fira Code', monospace;
+}
+
+.code-block {
+    background-color: var(--code-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Image container styling */
+.image-container {
+    background: var(--surface-dark);
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    transition: all 0.3s ease;
+    padding: 2rem;
+}
+
+.image-container:hover {
+    border-color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.05);
+}
+
+.image-placeholder-icon {
+    font-size: 3rem;
+    color: var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.image-container p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+footer {
+    border-top: 1px solid var(--border-color);
+    padding: 4rem 0;
+    margin-top: 8rem;
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    header.main-header {
+        padding: 3rem 0;
+    }
+
+    header.main-header h1 {
+        font-size: 2.25rem;
+    }
+
+    nav.table-of-contents {
+        position: static;
+        margin-bottom: 3rem;
+    }
+}

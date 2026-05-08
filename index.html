@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASS Study Guide | Dark Mode</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="mb-3">Manual de Estudio de SASS</h1>
+                    <p>Domina conceptos fundamentales, directivas y flujos de trabajo técnicos para el desarrollo web moderno.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row g-5">
+            <!-- Sidebar Navigation -->
+            <aside class="col-lg-4 order-lg-2">
+                <nav class="table-of-contents shadow">
+                    <h2>Índice</h2>
+                    <ul>
+                        <li><a href="#instalacion"><i class="bi bi-chevron-right me-2"></i>1. Instalación y Uso</a></li>
+                        <li><a href="#variables"><i class="bi bi-chevron-right me-2"></i>2. Variables y Operadores</a></li>
+                        <li><a href="#reglas"><i class="bi bi-chevron-right me-2"></i>3. Reglas y Anidamiento</a></li>
+                        <li><a href="#directivas"><i class="bi bi-chevron-right me-2"></i>4. Funciones y Directivas</a></li>
+                        <li><a href="#vscode"><i class="bi bi-chevron-right me-2"></i>5. SASS en VS Code</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-lg-8 order-lg-1">
+                
+                <!-- Section 1 -->
+                <section id="instalacion">
+                    <header>
+                        <h2>1. Instalación y Uso</h2>
+                    </header>
+                    <article>
+                        <p>Bienvenidos a la primera fase de nuestro aprendizaje. Para utilizar SASS, debemos entender que el navegador no lo lee directamente; necesitamos un **compilador**. SASS se basa en Node.js, por lo que el primer paso es tener este entorno instalado.</p>
+                        
+                        <h4 class="h6 text-accent-blue mt-4">Comandos Esenciales</h4>
+                        <div class="code-block">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-3">
+                                    <strong class="text-white">Instalación Global:</strong><br>
+                                    <code>npm install -g sass</code>
+                                    <p class="small text-muted mt-1">Este comando instala SASS en todo tu sistema para que puedas usarlo en cualquier proyecto.</p>
+                                </li>
+                                <li>
+                                    <strong class="text-white">Modo Observador (Watch):</strong><br>
+                                    <code>sass --watch styles.scss styles.css</code>
+                                    <p class="small text-muted mt-1">¡Esta es la clave! SASS "observará" tu archivo y cada vez que guardes un cambio, actualizará el CSS automáticamente.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+                    <div class="image-container">
+                        <i class="bi bi-terminal image-placeholder-icon"></i>
+                        <p>Visualización del proceso de compilación en la terminal</p>
+                    </div>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="variables">
+                    <header>
+                        <h2>2. Variables y Operadores</h2>
+                    </header>
+                    <article>
+                        <p>Como programadores, odiamos repetirnos. Las **variables** en SASS nos permiten definir un valor una sola vez y usarlo en cientos de lugares. Si el cliente decide cambiar el color principal, solo lo cambias en un lugar.</p>
+                        
+                        <h4 class="h6 text-accent-blue mt-4">Sintaxis de Variables</h4>
+                        <div class="code-block mb-4">
+                            <code>$color-primario: #38bdf8;</code><br>
+                            <code>$espaciado-base: 1.5rem;</code>
+                        </div>
+
+                        <h3>El poder de los Operadores</h3>
+                        <p>A diferencia del CSS tradicional, SASS puede realizar cálculos matemáticos reales. Esto es fundamental para crear diseños proporcionales.</p>
+                        <div class="code-block">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><strong>Aritmética:</strong> <code>width: 100% / 3;</code> (Crea columnas perfectas).</li>
+                                <li class="mb-2"><strong>Cálculos mixtos:</strong> <code>margin-top: $espaciado-base * 2;</code></li>
+                                <li><strong>Colores:</strong> SASS puede incluso sumar o restar colores directamente.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <div class="image-container">
+                        <i class="bi bi-calculator image-placeholder-icon"></i>
+                        <p>Ejemplo de diseño proporcional usando operadores</p>
+                    </div>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="reglas">
+                    <header>
+                        <h2>3. Reglas y Anidamiento</h2>
+                    </header>
+                    <article>
+                        <p>El **anidamiento** es quizás la característica más visual de SASS. Nos permite escribir CSS que sigue la misma estructura jerárquica de nuestro HTML, lo que hace que el código sea mucho más fácil de leer y mantener.</p>
+                        
+                        <div class="code-block">
+                            <pre class="mb-0 text-accent-green"><code>nav {
+  ul {
+    margin: 0;
+    li { display: inline-block; }
+  }
+}</code></pre>
+                        </div>
+                        
+                        <h4 class="h6 text-accent-blue mt-4">El Selector Padre (&)</h4>
+                        <p>Esta es una herramienta poderosa. El símbolo <code>&</code> representa al elemento padre. Se usa principalmente para pseudo-clases como <code>:hover</code>, <code>:active</code> o para generar nombres de clases compuestos.</p>
+                        <div class="code-block">
+                            <code>button { &:hover { background: white; } }</code>
+                        </div>
+                    </article>
+                    <div class="image-container">
+                        <i class="bi bi-layers image-placeholder-icon"></i>
+                        <p>Comparación entre CSS Plano vs SASS Anidado</p>
+                    </div>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="directivas">
+                    <header>
+                        <h2>4. Funciones y Directivas</h2>
+                    </header>
+                    <article>
+                        <p>Las directivas son el "cerebro" de SASS. Nos permiten modularizar el código y crear lógica compleja.</p>
+                        
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <div class="p-3 border border-secondary rounded h-100">
+                                    <h4 class="h6 text-white">@use y @import</h4>
+                                    <p class="small mb-0">Permiten dividir tu CSS en pequeños archivos (parciales) para una mejor organización. <code>@use</code> es la versión moderna y recomendada.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border border-secondary rounded h-100">
+                                    <h4 class="h6 text-white">@mixin y @include</h4>
+                                    <p class="small mb-0">Define bloques de estilos reutilizables (como una función de programación) y aplícalos donde los necesites.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border border-secondary rounded h-100">
+                                    <h4 class="h6 text-white">@extend</h4>
+                                    <p class="small mb-0">Permite que un selector herede todas las propiedades de otro, evitando la duplicación de código en el CSS final.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border border-secondary rounded h-100">
+                                    <h4 class="h6 text-white">@function</h4>
+                                    <p class="small mb-0">Crea tus propias operaciones lógicas que devuelven un valor (útil para cálculos de unidades complejas).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <div class="image-container">
+                        <i class="bi bi-diagram-3 image-placeholder-icon"></i>
+                        <p>Mapa mental de las directivas SASS y su flujo</p>
+                    </div>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="vscode">
+                    <header>
+                        <h2>5. SASS en VS Code</h2>
+                    </header>
+                    <article>
+                        <p>Para aquellos que prefieren una interfaz visual sobre la terminal, VS Code ofrece una solución elegante. La extensión **Live Sass Compiler** automatiza todo el proceso de compilación en tiempo real.</p>
+                        
+                        <h4 class="h6 text-accent-blue mt-4">Pasos para Configurar</h4>
+                        <ol>
+                            <li class="mb-3">Busca e instala <strong class="text-white">Live Sass Compiler</strong> de Ritwick Dey en el Marketplace.</li>
+                            <li class="mb-3">En la barra inferior verás un botón llamado <strong class="text-accent-green">"Watch Sass"</strong>. Haz clic para activarlo.</li>
+                            <li>¡Listo! Cada vez que guardes tu archivo <code>.scss</code>, verás cómo se genera el <code>.css</code> y el <code>.map</code> instantáneamente.</li>
+                        </ol>
+                    </article>
+                    <div class="image-container">
+                        <i class="bi bi-window-sidebar image-placeholder-icon"></i>
+                        <p>Configuración visual de la extensión en VS Code</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0 opacity-75">&copy; 2026 Manual Técnico de SASS. Diseñado con un enfoque en el rendimiento y la legibilidad.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+.box, .card {
+  padding: 1.25rem;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #d5dbbb;
+  color: #ffffff;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #80b2d3;
+  color: #ffffff;
+  padding: 20px;
+  text-shadow: 4px 4px 0px #334b07;
+}
+
+.btn-primary {
+  background-color: #3e5c4a;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  background-color: #80b2d3;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.btn-secondary:hover {
+  opacity: 0.8;
+}
+
+.container {
+  width: 70%;
+  margin: auto;
+  padding: 40px 0;
+}
+
+.card {
+  background-color: #9eaa94;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.card h2 {
+  margin-top: 0;
+  text-shadow: 4px 4px 0px #334b07;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #6b7e6c;
+  color: #ffffff;
+  padding: 20px;
+  text-shadow: 4px 4px 0px #334b07;
+}/*# sourceMappingURL=pagina2.css.map */

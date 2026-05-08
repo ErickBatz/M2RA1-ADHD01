@@ -1,0 +1,128 @@
+// ============================
+// VARIABLES
+// ============================
+
+$primary-color: #80b2d3;
+$secondary-color: #3e5c4a;
+$white: #ffffff;
+$color-card:#9eaa94;
+$sombreado-letras: 4px 4px 0px #334b07;
+
+// ============================
+// FUNCTION
+// ============================
+
+@function rem($px) {
+  @return calc($px / 16) * 1rem;
+}
+
+// ============================
+// MIXIN
+// ============================
+ 
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-style($bgColor) {
+  background-color: $bgColor;
+  color: $white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// ============================
+// EXTEND
+// ============================
+
+.box {
+  padding: rem(20);
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+// ============================
+// ESTILOS GENERALES
+// ============================
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #d5dbbb;
+  color: $white;
+}
+
+// ============================
+// HEADER
+// ============================
+
+.header {
+  @include flex-center;
+
+  justify-content: space-between;
+  background-color: $primary-color;
+  color: $white;
+  padding: 20px;
+  text-shadow: $sombreado-letras;
+}
+
+// ============================
+// BOTONES
+// ============================
+
+.btn-primary {
+  @include button-style($secondary-color);
+}
+
+.btn-secondary {
+  @include button-style($primary-color);
+}
+
+// ============================
+// CONTENEDOR
+// ============================
+
+.container {
+  width: 70%;
+  margin: auto;
+  padding: 40px 0;
+}
+
+// ============================
+// CARD
+// ============================
+
+.card {
+  @extend .box;
+
+  background-color: $color-card;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin-top: 0;
+    text-shadow: $sombreado-letras;
+  }
+}
+
+// ============================
+// FOOTER
+// ============================
+
+.footer {
+  @include flex-center;
+
+  background-color: #6b7e6c;
+  color: $white;
+  padding: 20px;
+  text-shadow: $sombreado-letras;
+}

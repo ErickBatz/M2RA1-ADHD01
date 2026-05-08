@@ -1,0 +1,70 @@
+@use"sass:math"; 
+
+//Declaracion de Variables
+
+$color-principal: #1a2a6c;
+$color-acento: #f2a900;
+$fuente-titulos: 'Orbitron', sans-serif;
+$padding-estandar: 20px;
+
+
+
+//uso de las variables
+header{
+    background-color: $color-principal;
+    padding: $padding-estandar;
+     
+    h1{
+        font-family: $fuente-titulos;
+        color: $color-acento;
+    }
+}
+
+//variables de 
+$ancho-total: 100%;
+$numero-de-tarjetas: 3;
+$separacion: 20px;
+$color-tarjeta: #809c5b;
+$borde-estilo: 1px solid #ccc; // Tipo de dato: Lista
+
+// 2. EL CONTENEDOR (El que me faltó en la respuesta anterior)
+.contenedor-planetas {
+    display: flex;
+    gap: $separacion;
+    padding: 40px;
+    background-color: #3c3c52;
+
+    // 3. LAS TARJETAS (Dentro del contenedor)
+    .tarjeta-planeta {
+        background-color: $color-tarjeta;
+        color: white;
+        padding: 20px;
+        border: $borde-estilo;
+        
+        // OPERADORES: La forma moderna de dividir
+        // Calculamos el ancho: (100% / 3)
+        width: math.div($ancho-total, $numero-de-tarjetas); 
+        
+        height: 300px;
+    }
+}
+//datos de lista
+$sombra-suave: 0px 4px 10px rgba(0, 0, 0, 0.3);
+
+//tipo de dato color 
+$color-boton: #e94057;
+
+.boton-reserva{
+    box-shadow: $sombra-suave;
+    background-color: $color-boton;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    cursor: pointer;
+    transition:  0.3s;
+     &:hover{
+        background-color: darken($color-boton, 15%);
+     }
+}
+
+
