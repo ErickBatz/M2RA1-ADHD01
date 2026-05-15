@@ -1,0 +1,66 @@
+// ==========================================
+// EJEMPLO DE CONDICIONALES EN SASS (@if)
+// ==========================================
+
+// Definimos una variable para el tema
+// Cambia este valor para ver cómo cambia el diseño: 'claro', 'oscuro', o 'azul'
+$tema: 'oscuro'; 
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    transition: background 0.3s ease;
+
+    // Uso de @if, @else if y @else
+    @if $tema == 'claro' {
+        background-color: #f8f9fa;
+        color: #333;
+    } @else if $tema == 'oscuro' {
+        background-color: #212529;
+        color: #f8f9fa;
+    } @else if $tema == 'azul' {
+        background-color: #004085;
+        color: #fff;
+    } @else {
+        background-color: #ffffff;
+        color: #000;
+    }
+}
+
+.contenedor {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+// Otro ejemplo con @if para el tamaño de fuente
+$tamano-texto: 'grande';
+
+.mensaje {
+    @if $tamano-texto == 'pequeno' {
+        font-size: 12px;
+    } @else if $tamano-texto == 'grande' {
+        font-size: 24px;
+        font-weight: bold;
+    } @else {
+        font-size: 16px;
+    }
+}
+
+.boton-regresar {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    
+    &:hover {
+        background-color: #5a6268;
+    }
+}

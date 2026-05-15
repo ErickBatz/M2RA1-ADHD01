@@ -126,3 +126,79 @@ body {
   padding: 20px;
   text-shadow: $sombreado-letras;
 }
+
+// ============================
+// BUCLES (LOOPS) EN SASS
+// ============================
+
+// 1. Ejemplo de @for
+// Crea clases del 1 al 3 para diferentes anchos
+@for $i from 1 through 3 {
+  .ancho-#{$i} {
+    width: 100px * $i;
+    height: 50px;
+    background-color: #4a90e2;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid white;
+  }
+}
+
+// 2. Ejemplo de @each
+// Itera sobre una lista de colores para crear botones de colores
+$colores-botones: (
+  "exito": #28a745,
+  "error": #dc3545,
+  "aviso": #ffc107
+);
+
+@each $nombre, $color in $colores-botones {
+  .btn-#{$nombre} {
+    background-color: $color;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    margin-right: 5px;
+    cursor: pointer;
+  }
+}
+
+// 3. Ejemplo de @while
+// Aumenta el margen de un elemento de forma gradual
+$contador: 1;
+@while $contador <= 4 {
+  .margen-#{$contador} {
+    margin-left: 10px * $contador;
+    background-color: #6c757d;
+    padding: 5px;
+    margin-top: 5px;
+    display: inline-block;
+  }
+  $contador: $contador + 1;
+}
+
+// Estilos adicionales para la página 2
+.seccion-bucles {
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.boton-regresar {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #444;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    
+    &:hover {
+        background-color: #222;
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASS - Conceptos Básicos</title>
+    <!-- Enlace al CSS compilado -->
+    <link rel="stylesheet" href="css/pagina-SASS.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guía Práctica de SASS</h1>
+        <p>Esta página demuestra los conceptos fundamentales del preprocesador SASS (Syntactically Awesome Style Sheets).</p>
+
+        <hr>
+
+        <!-- 1. Variables y Operadores -->
+        <section class="example-box">
+            <header>
+                <h2>1. Variables y Operadores</h2>
+            </header>
+            <p>Usamos variables para colores y fuentes. Además, el padding de este contenedor se calculó con operadores matemáticos en SASS.</p>
+            <p><strong>Ejemplo:</strong> $base-padding + 10px</p>
+        </section>
+
+        <!-- 2. Mixins y Extends -->
+        <section class="example-box">
+            <header>
+                <h2>2. Mixins e Inheritance (@extend)</h2>
+            </header>
+            <p>Este bloque usa un <strong>@extend</strong> para heredar estilos de borde y padding, y un <strong>@mixin</strong> para centrar el título con Flexbox.</p>
+        </section>
+
+        <!-- 3. Funciones -->
+        <section class="example-box">
+            <header>
+                <h2>3. Funciones (@function)</h2>
+            </header>
+            <p>El botón de abajo tiene un color base, pero al pasar el mouse (hover), cambia su color usando una función personalizada que calcula una tonalidad más clara automáticamente.</p>
+            <button class="button-light">Pasa el mouse aquí</button>
+        </section>
+
+        <!-- 4. Condicionales -->
+        <section class="example-box">
+            <header>
+                <h2>4. Condicionales (@if, @else)</h2>
+            </header>
+            <p>La siguiente tarjeta cambia de color según una variable de "tema" definida en SASS ($theme: 'dark').</p>
+            <div class="theme-card">
+                Este es un "Dark Mode" activado por una condición @if en SASS.
+            </div>
+        </section>
+
+        <!-- 5. Bucles -->
+        <section class="example-box">
+            <header>
+                <h2>5. Bucles (@for, @each, @while)</h2>
+            </header>
+            
+            <h3>Bucle @for (Tamaños de texto progresivos):</h3>
+            <p class="text-size-1">Texto Nivel 1</p>
+            <p class="text-size-2">Texto Nivel 2</p>
+            <p class="text-size-3">Texto Nivel 3</p>
+
+            <h3>Bucle @each (Badges de Redes Sociales):</h3>
+            <div class="badge-facebook">Facebook</div>
+            <div class="badge-twitter">Twitter</div>
+            <div class="badge-instagram">Instagram</div>
+
+            <h3>Bucle @while (Márgenes variables):</h3>
+            <div class="margin-top-4" style="background: #e2e8f0; padding: 5px;">
+                Este bloque tiene un margen superior de 20px generado por @while.
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+            <a href="index.html" style="display: inline-block; padding: 10px 20px; background-color: #6366f1; color: white; text-decoration: none; border-radius: 5px; font-family: sans-serif;">Volver al Inicio</a>
+        </div>
+    </div>
+</body>
+</html>
